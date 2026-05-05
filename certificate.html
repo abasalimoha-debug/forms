@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Professional Certificate Generator</title>
+
+<style>
+body {
+    font-family: 'Georgia', serif;
+    background: #e6ecf0;
+    text-align: center;
+}
+
+.container {
+    margin-top: 30px;
+}
+
+input {
+    padding: 10px;
+    margin: 8px;
+    width: 260px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    background: #2c3e50;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #34495e;
+}
+
+/* CERTIFICATE DESIGN */
+.certificate {
+    width: 900px;
+    height: 550px;
+    margin: 30px auto;
+    background: white;
+    border: 10px solid gold;
+    padding: 40px;
+    position: relative;
+    display: none;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+}
+
+.inner-border {
+    border: 3px solid #2c3e50;
+    height: 100%;
+    padding: 20px;
+}
+
+.header {
+    font-size: 22px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.title {
+    font-size: 40px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.name {
+    font-size: 32px;
+    font-weight: bold;
+    color: #1a5276;
+    margin: 20px 0;
+}
+
+.course {
+    font-size: 24px;
+    color: #117a65;
+}
+
+.footer {
+    position: absolute;
+    bottom: 30px;
+    width: 80%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.signature {
+    text-align: center;
+}
+
+.line {
+    width: 200px;
+    border-top: 1px solid black;
+    margin: 10px auto;
+}
+
+.cert-id {
+    position: absolute;
+    top: 10px;
+    right: 20px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Professional Certificate Form</h2>
+
+    <input type="text" id="name" placeholder="Full Name"><br>
+    <input type="text" id="course" placeholder="Course Name"><br>
+    <input type="text" id="org" placeholder="Organization Name"><br>
+    <input type="date" id="date"><br>
+
+    <button onclick="generateCertificate()">Generate</button>
+    <button onclick="printCertificate()">Print</button>
+</div>
+
+<div class="certificate" id="certificate">
+    <div class="inner-border">
+
+        <div class="cert-id" id="certId"></div>
+
+        <div class="header" id="orgName"></div>
+
+        <div class="title">CERTIFICATE OF COMPLETION</div>
+
+        <p>This is to certify that</p>
+
+        <div class="name" id="cName"></div>
+
+        <p>has successfully completed the course</p>
+
+        <div class="course" id="cCourse"></div>
+
+        <p id="cDate"></p>
+
+        <div class="footer">
+            <div class="signature">
+                <div class="line"></div>
+                Instructor
+            </div>
+
+            <div class="signature">
+                <div class="line"></div>
+                Director
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+function generateCertificate() {
+    let name = document.getElementById("name").value;
+    let course = document.getElementById("course").value;
+    let org = document.getElementById("org").value;
+    let date = document.getElementById("date").value;
+
+    if (!name || !course || !org || !date) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    // Format date
+    let formattedDate = new Date(date).toDateString();
+
+    // Generate random certificate ID
+    let certId = "CERT-" + Math.floor(Math.random() * 100000);
+
+    document.getElementById("cName").innerText = name;
+    document.getElementById("cCourse").innerText = course;
+    document.getElementById("orgName").innerText = org;
+    document.getElementById("cDate").innerText = "Date: " + formattedDate;
+    document.getElementById("certId").innerText = certId;
+
+    document.getElementById("certificate").style.display = "block";
+}
+
+function printCertificate() {
+    window.print();
+}
+</script>
+
+</body>
+</html>
